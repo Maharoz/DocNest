@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; frame-src file: chrome-extension:; object-src 'none'">
+  <title>DocNest</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand drag">
+        <img src="../assets/logo.svg" alt="">
+        <div>
+          <div class="brand-name">DocNest</div>
+          <div class="brand-tag">Your documents, at home</div>
+        </div>
+      </div>
+
+      <button id="importBtn" class="btn primary block">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add documents
+      </button>
+
+      <nav class="nav" id="smartNav">
+        <button class="nav-item" data-view="all">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>All documents</span><em data-count="all"></em>
+        </button>
+        <button class="nav-item" data-view="recent">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Recent</span><em data-count="recent"></em>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+          <span>Favorites</span><em data-count="favorites"></em>
+        </button>
+        <button class="nav-item drop-target" data-view="unsorted" data-category="">
+          <svg viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></svg>
+          <span>Unsorted</span><em data-count="unsorted"></em>
+        </button>
+        <button class="nav-item" data-view="expiring">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 14v3"/></svg>
+          <span>Expiring</span><em data-count="expiring"></em>
+        </button>
+        <button class="nav-item" data-view="duplicates">
+          <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          <span>Duplicates</span><em data-count="duplicates"></em>
+        </button>
+      </nav>
+
+      <div class="section-head">
+        <span>Categories</span>
+        <button id="addCatBtn" class="icon-btn" title="New category">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <nav class="nav cats" id="catNav"></nav>
+
+      <div class="sidebar-foot">
+        <div id="indexStatus" class="index-status hidden"><span class="spinner"></span><span id="indexText">Reading documents…</span></div>
+        <div id="libStats" class="lib-stats"></div>
+        <div class="foot-actions">
+          <button id="openLibBtn" class="ghost-btn" title="Open library folder in Explorer">
+            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Library folder
+          </button>
+          <button id="settingsBtn" class="ghost-btn" title="Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            Settings
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <header class="topbar drag">
+      <h1 id="viewTitle">All documents</h1>
+      <label class="search no-drag">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search names, tags, notes and text inside documents…" autocomplete="off" spellcheck="false">
+        <kbd>Ctrl F</kbd>
+      </label>
+      <div class="controls no-drag">
+        <select id="sortSel" title="Sort by">
+          <option value="added">Date added</option>
+          <option value="modified">Date modified</option>
+          <option value="name">Name</option>
+          <option value="size">Size</option>
+          <option value="type">Type</option>
+        </select>
+        <button id="sortDirBtn" class="icon-btn" title="Reverse order">
+          <svg viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>
+        </button>
+        <div class="seg" id="layoutSeg">
+          <button data-layout="grid" title="Grid view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+          <button data-layout="list" title="List view"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div id="filterBar" class="filterbar"></div>
+      <section id="content" class="content" tabindex="-1"></section>
+    </main>
+
+    <aside class="details" id="details"></aside>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay hidden">
+    <div class="drop-card">
+      <img src="../assets/logo.svg" alt="">
+      <div class="drop-title">Drop to add to <b id="dropTarget">Unsorted</b></div>
+      <div class="drop-sub" id="dropSub">Files are copied into your library. Your originals stay where they are.</div>
+    </div>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

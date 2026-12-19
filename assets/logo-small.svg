@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Simplified DocNest mark for 16-32px: fuller tile, bold sheet, solid nest -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#bg)"/>
+  <path d="M21 9 h15 l8 8 v22 h-23z" fill="#FFFFFF"/>
+  <path d="M36 9 v8 h8z" fill="#C7D2FE"/>
+  <rect x="25" y="21" width="14" height="3" rx="1.5" fill="#818CF8"/>
+  <rect x="25" y="27" width="10" height="3" rx="1.5" fill="#818CF8"/>
+  <path d="M9 35 h46 c0 12 -10 20 -23 20 s-23 -8 -23 -20z" fill="#F59E0B"/>
+  <rect x="7" y="32" width="50" height="6" rx="3" fill="#FDE68A"/>
+</svg>

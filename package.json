@@ -1,0 +1,57 @@
+{
+  "name": "docnest",
+  "productName": "DocNest",
+  "version": "1.1.0",
+  "description": "DocNest - organize your office documents locally on your PC.",
+  "main": "main.js",
+  "author": "DocNest",
+  "license": "ISC",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "postinstall": "node scripts/prepare.js",
+    "start": "node scripts/prepare.js && electron .",
+    "icons": "node scripts/build-icons.js",
+    "dist": "node scripts/prepare.js && npm run icons && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.docnest.app",
+    "productName": "DocNest",
+    "files": [
+      "main.js",
+      "preload.js",
+      "extract.js",
+      "src/**",
+      "assets/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DocNest",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "uninstallDisplayName": "DocNest"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.6"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

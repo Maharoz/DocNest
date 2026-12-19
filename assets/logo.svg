@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="nest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <!-- back sheet -->
+  <rect x="146" y="112" width="170" height="214" rx="22" fill="#C7D2FE" transform="rotate(-12 231 219)"/>
+  <!-- front sheet with folded corner -->
+  <g transform="rotate(7 290 222)">
+    <path d="M214 100 h104 l58 58 v170 a22 22 0 0 1 -22 22 h-140 a22 22 0 0 1 -22 -22 v-206 a22 22 0 0 1 22 -22z" fill="#FFFFFF"/>
+    <path d="M318 100 v38 a20 20 0 0 0 20 20 h38z" fill="#E0E7FF"/>
+    <rect x="222" y="196" width="118" height="14" rx="7" fill="#A5B4FC"/>
+    <rect x="222" y="226" width="118" height="14" rx="7" fill="#A5B4FC"/>
+    <rect x="222" y="256" width="76" height="14" rx="7" fill="#A5B4FC"/>
+  </g>
+  <!-- nest -->
+  <path d="M100 290 h312 c0 78 -68 130 -156 130 s-156 -52 -156 -130z" fill="url(#nest)"/>
+  <path d="M120 322 c62 24 210 24 272 0" stroke="#B45309" stroke-width="12" stroke-linecap="round" fill="none" opacity=".5"/>
+  <path d="M146 360 c50 18 170 18 220 0" stroke="#B45309" stroke-width="12" stroke-linecap="round" fill="none" opacity=".5"/>
+  <path d="M90 290 h332" stroke="#FDE68A" stroke-width="24" stroke-linecap="round"/>
+</svg>
